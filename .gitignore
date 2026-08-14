@@ -1,0 +1,14 @@
+# macOS
+.DS_Store
+._*
+
+# Original source media — ~28MB of full-resolution exports that the site does
+# NOT use (the web-optimised versions live in assets/). Kept out so the repo
+# stays small and clones fast. Back these up separately — git is a poor place
+# for large binaries, since every version is stored in full and can never be
+# shrunk out of the history.
+_source/
+
+# Editor / OS noise
+*.log
+Thumbs.db
