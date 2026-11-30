@@ -39,7 +39,7 @@
      (400/500/600 were loading unused), and Inter needs 700/800 — without them
      the browser synthesises fake bold, which renders noticeably worse. -->
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@700;800&family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/style.css?v=20261201c">
+<link rel="stylesheet" href="css/style.css?v=20261201d">
 
 <!-- Runs before first paint: marks that JS is alive so the stylesheet can opt
      into scroll animations. Without it the .reveal content stays fully visible,
@@ -818,7 +818,10 @@ src="https://www.facebook.com/tr?id=1742225429439307&ev=PageView&noscript=1"
     <div class="hero-blob blob-3"></div>
     <div class="container hero-inner">
       <div class="hero-copy reveal">
-        <p class="eyebrow">Camtasia Expert · Screencast &amp; Online Course Video Editor</p>
+        <div class="eyebrow-row">
+          <p class="eyebrow">Camtasia Expert · Screencast &amp; Online Course Video Editor</p>
+          <a href="#apps" class="eyebrow eyebrow-dev"><svg class="icon" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m16 18 6-6-6-6"/><path d="m8 6-6 6 6 6"/></svg> App &amp; Tool Developer</a>
+        </div>
         <h1>I turn raw recordings into <span class="grad-text">clear, engaging</span> course &amp; tutorial videos</h1>
         <p class="hero-sub">
           Professional Camtasia &amp; screencast video editing for Udemy instructors, YouTube creators, SaaS
@@ -829,8 +832,14 @@ src="https://www.facebook.com/tr?id=1742225429439307&ev=PageView&noscript=1"
           <a href="#order-form" class="btn btn-primary">Get a Free Quote</a>
           <a href="#portfolio" class="btn btn-outline">View Sample Work</a>
         </div>
-        <p class="hero-also">Also a developer: I build apps, browser extensions and AI tools.
-          <a href="#apps">See what I've built</a></p>
+        <a href="#apps" class="hero-dev">
+          <span class="hero-dev-icon" aria-hidden="true"><svg class="icon" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m16 18 6-6-6-6"/><path d="m8 6-6 6 6 6"/></svg></span>
+          <span class="hero-dev-text">
+            <strong>I also build apps &amp; tools</strong>
+            <span>Chrome extensions, Mac &amp; Android apps, Telegram bots, AI automation</span>
+          </span>
+          <span class="hero-dev-arrow" aria-hidden="true">&rarr;</span>
+        </a>
 
         <div class="hero-stats">
           <!-- Real values live in the HTML so crawlers, social previews and
@@ -850,6 +859,10 @@ src="https://www.facebook.com/tr?id=1742225429439307&ev=PageView&noscript=1"
           <div class="stat">
             <span class="stat-num" data-static="$30/hr">$30/hr</span>
             <span class="stat-label">Starting rate</span>
+          </div>
+          <div class="stat">
+            <span class="stat-num" data-count="5" data-suffix="+">5+</span>
+            <span class="stat-label">Apps built</span>
           </div>
         </div>
       </div>

@@ -1260,3 +1260,39 @@ html.js .reveal.in-view { opacity: 1; transform: translateY(0); }
   .dev-stack { padding: 24px 20px; }
 }
 @media (prefers-reduced-motion: reduce) { .dev-card { transition: none; } .dev-card:hover { transform: none; } }
+
+/* ============ Hero: developer highlights ============ */
+.eyebrow-row { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 20px; }
+.eyebrow-row .eyebrow { margin-bottom: 0; }
+.eyebrow-dev {
+  display: inline-flex; align-items: center; gap: 7px;
+  background: #16122b; border-color: #16122b; color: #fff;
+  transition: background .15s ease, transform .15s ease;
+}
+.eyebrow-dev:hover { background: var(--accent); border-color: var(--accent); transform: translateY(-1px); }
+
+.hero-dev {
+  display: flex; align-items: center; gap: 14px;
+  max-width: 540px; margin-top: 22px; padding: 14px 18px;
+  background: #16122b; color: #fff; border-radius: var(--radius);
+  box-shadow: 0 12px 30px rgba(22, 18, 43, .18);
+  transition: transform .2s ease, box-shadow .2s ease;
+}
+.hero-dev:hover { transform: translateY(-2px); box-shadow: 0 16px 36px rgba(22, 18, 43, .26); }
+.hero-dev-icon {
+  flex-shrink: 0; width: 40px; height: 40px; border-radius: 12px;
+  display: flex; align-items: center; justify-content: center;
+  background: var(--accent); font-size: 1.15rem;
+}
+.hero-dev-text { display: flex; flex-direction: column; flex: 1; min-width: 0; }
+.hero-dev-text strong { font-family: var(--font-head); font-size: 1rem; }
+.hero-dev-text span { font-size: .84rem; color: rgba(255, 255, 255, .76); }
+.hero-dev-arrow { font-size: 1.2rem; color: #c4b5fd; transition: transform .2s ease; }
+.hero-dev:hover .hero-dev-arrow { transform: translateX(4px); }
+
+.hero-stats { grid-template-columns: repeat(5, auto); gap: 20px; }
+@media (max-width: 680px) { .hero-stats { grid-template-columns: repeat(3, 1fr); gap: 20px 14px; } }
+@media (prefers-reduced-motion: reduce) {
+  .eyebrow-dev, .hero-dev, .hero-dev-arrow { transition: none; }
+  .hero-dev:hover, .eyebrow-dev:hover, .hero-dev:hover .hero-dev-arrow { transform: none; }
+}
