@@ -106,22 +106,24 @@ const promoSource = document.getElementById('promoSource');
 const promoPlay = document.getElementById('promoPlay');
 
 const PROMO = {
-  wide: { src: 'assets/promo.mp4', poster: 'assets/promo-poster.jpg' },
-  tall: { src: 'assets/promo-vertical.mp4', poster: 'assets/promo-poster-vertical.jpg' },
+  wide: { src: 'assets/promo.mp4', poster: 'assets/promo-poster.webp' },
+  tall: { src: 'assets/promo-vertical.mp4', poster: 'assets/promo-poster-vertical.webp' },
 };
 
 const narrowScreen = window.matchMedia('(max-width: 680px)');
 
+// Only the poster and the shape change here. The video file itself is picked
+// in the click handler: swapping the source and calling load() up front made
+// phones download the whole vertical video on page load.
+let promoCut = PROMO.wide;
+
 function selectPromoCut() {
-  const cut = narrowScreen.matches ? PROMO.tall : PROMO.wide;
-
-  // Never swap mid-playback — that would restart the video under the viewer.
-  if (promoSource.getAttribute('src') === cut.src || !promoVideo.paused) return;
-
-  promoSource.setAttribute('src', cut.src);
-  promoVideo.setAttribute('poster', cut.poster);
+  if (!promoVideo.paused) return; // never swap mid-playback
+  promoCut = narrowScreen.matches ? PROMO.tall : PROMO.wide;
+  if (promoVideo.getAttribute('poster') !== promoCut.poster) {
+    promoVideo.setAttribute('poster', promoCut.poster);
+  }
   promoShell.classList.toggle('is-vertical', narrowScreen.matches);
-  promoVideo.load(); // cheap: preload="none" means this resets rather than fetches
 }
 
 selectPromoCut();
@@ -129,6 +131,10 @@ narrowScreen.addEventListener('change', selectPromoCut);
 
 promoPlay.addEventListener('click', () => {
   track('play_showreel');
+  if (promoSource.getAttribute('src') !== promoCut.src) {
+    promoSource.setAttribute('src', promoCut.src);
+    promoVideo.load();
+  }
   promoShell.classList.add('is-playing');
   promoVideo.controls = true;
   const started = promoVideo.play();
@@ -222,6 +228,24 @@ if (timelineSteps.length) {
     { threshold: 0.4, rootMargin: '0px 0px -10% 0px' }
   );
   timelineSteps.forEach((step) => timelineObserver.observe(step));
+}
+
+// ============ Featured sample: click to load the player ============
+const featuredVideo = document.getElementById('featuredVideo');
+if (featuredVideo) {
+  featuredVideo.addEventListener('click', (e) => {
+    if (e.metaKey || e.ctrlKey || e.shiftKey || e.button !== 0) return;
+    e.preventDefault();
+    const holder = document.createElement('div');
+    holder.className = 'video-embed';
+    const frame = document.createElement('iframe');
+    frame.src = featuredVideo.dataset.embed;
+    frame.title = 'Featured sample: webinar and course video edit';
+    frame.allow = 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture';
+    frame.allowFullscreen = true;
+    holder.appendChild(frame);
+    featuredVideo.replaceWith(holder);
+  });
 }
 
 // ============ Portfolio video gallery ============

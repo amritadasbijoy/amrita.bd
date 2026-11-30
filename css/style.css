@@ -1,3 +1,19 @@
+/* ============ Fonts (self-hosted variable files) ============ */
+@font-face {
+  font-family: 'Inter';
+  font-style: normal;
+  font-weight: 400 800;
+  font-display: swap;
+  src: url(../assets/fonts/inter-latin.woff2) format('woff2');
+}
+@font-face {
+  font-family: 'Plus Jakarta Sans';
+  font-style: normal;
+  font-weight: 700 800;
+  font-display: swap;
+  src: url(../assets/fonts/plus-jakarta-sans-latin.woff2) format('woff2');
+}
+
 /* ============ Design tokens ============ */
 :root {
   --bg: #ffffff;
@@ -1296,3 +1312,14 @@ html.js .reveal.in-view { opacity: 1; transform: translateY(0); }
   .eyebrow-dev, .hero-dev, .hero-dev-arrow { transition: none; }
   .hero-dev:hover, .eyebrow-dev:hover, .hero-dev:hover .hero-dev-arrow { transform: none; }
 }
+
+/* ============ Speed: first screen and click-to-play ============ */
+/* The first screen must not wait for JavaScript to become visible. */
+html.js .hero .reveal { opacity: 1; transform: none; transition: none; }
+
+.video-facade { display: block; cursor: pointer; }
+.video-facade img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.video-facade .work-play { width: 76px; height: 76px; }
+.video-facade .work-play::after { left: 31px; top: 24px; border-width: 14px 0 14px 22px; }
+.video-facade:hover .work-play { transform: translate(-50%, -50%) scale(1.08); }
+.notfound { min-height: 62vh; }

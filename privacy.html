@@ -14,9 +14,10 @@
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
 <link rel="manifest" href="/site.webmanifest">
 
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@700;800&family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+<!-- Fonts are served from this site (two variable files) instead of Google
+     Fonts: no extra connections and no render-blocking third-party CSS. -->
+<link rel="preload" href="assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/plus-jakarta-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="css/style.css">
 <script>document.documentElement.className += ' js';</script>
 </head>
@@ -79,8 +80,6 @@
       <h2>Third-party services on this page</h2>
       <p>A few things load from other companies, and your browser contacts them directly:</p>
       <ul class="legal-list">
-        <li><strong>Google Fonts</strong> — serves the typefaces. Your IP address is visible to Google when the
-          fonts load.</li>
         <li><strong>YouTube</strong> — portfolio videos are embedded in privacy-enhanced mode
           (<code>youtube-nocookie.com</code>), so YouTube does not set tracking cookies unless you press play.
           The preview images for the video samples load from YouTube's image servers, so your IP address is

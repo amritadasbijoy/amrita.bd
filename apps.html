@@ -31,10 +31,11 @@
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
 <link rel="manifest" href="/site.webmanifest">
 
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@700;800&family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/style.css?v=20261201d">
+<!-- Fonts are served from this site (two variable files) instead of Google
+     Fonts: no extra connections and no render-blocking third-party CSS. -->
+<link rel="preload" href="assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/plus-jakarta-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/style.css?v=20261201e">
 
 <script type="application/ld+json">
 {
@@ -46,16 +47,34 @@
       "url": "https://amrita.bd/apps.html",
       "name": "Apps & Tools I've Built",
       "description": "Apps and tools built by Amrita Chandra Das: Chrome extensions, Mac and Android apps, Telegram bots and AI tools.",
-      "isPartOf": { "@id": "https://amrita.bd/#website" },
-      "about": { "@id": "https://amrita.bd/#person" },
+      "isPartOf": {
+        "@id": "https://amrita.bd/#website"
+      },
+      "about": {
+        "@id": "https://amrita.bd/#person"
+      },
       "inLanguage": "en-US",
-      "mainEntity": { "@id": "https://amrita.bd/apps.html#apps" }
+      "mainEntity": {
+        "@id": "https://amrita.bd/apps.html#apps"
+      },
+      "datePublished": "2026-12-01",
+      "dateModified": "2026-12-01"
     },
     {
       "@type": "BreadcrumbList",
       "itemListElement": [
-        { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://amrita.bd/" },
-        { "@type": "ListItem", "position": 2, "name": "Apps & Tools", "item": "https://amrita.bd/apps.html" }
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://amrita.bd/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Apps & Tools",
+          "item": "https://amrita.bd/apps.html"
+        }
       ]
     },
     {
@@ -73,8 +92,14 @@
             "applicationCategory": "BrowserApplication",
             "operatingSystem": "Chrome, Edge, Brave",
             "url": "https://chromewebstore.google.com/detail/janilojppmedlpmlkheleblglanlmfpe",
-            "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
-            "author": { "@id": "https://amrita.bd/#person" }
+            "offers": {
+              "@type": "Offer",
+              "price": "0",
+              "priceCurrency": "USD"
+            },
+            "author": {
+              "@id": "https://amrita.bd/#person"
+            }
           }
         },
         {
@@ -87,8 +112,14 @@
             "applicationCategory": "UtilitiesApplication",
             "operatingSystem": "macOS",
             "url": "https://github.com/amritadasbijoy/CoreGlance",
-            "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
-            "author": { "@id": "https://amrita.bd/#person" }
+            "offers": {
+              "@type": "Offer",
+              "price": "0",
+              "priceCurrency": "USD"
+            },
+            "author": {
+              "@id": "https://amrita.bd/#person"
+            }
           }
         },
         {
@@ -101,8 +132,14 @@
             "applicationCategory": "CommunicationApplication",
             "operatingSystem": "Android 8.0+, Web",
             "url": "https://sms.techistbd.com",
-            "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
-            "author": { "@id": "https://amrita.bd/#person" }
+            "offers": {
+              "@type": "Offer",
+              "price": "0",
+              "priceCurrency": "USD"
+            },
+            "author": {
+              "@id": "https://amrita.bd/#person"
+            }
           }
         },
         {
@@ -115,8 +152,14 @@
             "applicationCategory": "ProductivityApplication",
             "operatingSystem": "macOS",
             "url": "https://github.com/amritadasbijoy/polish-writer",
-            "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
-            "author": { "@id": "https://amrita.bd/#person" }
+            "offers": {
+              "@type": "Offer",
+              "price": "0",
+              "priceCurrency": "USD"
+            },
+            "author": {
+              "@id": "https://amrita.bd/#person"
+            }
           }
         },
         {
@@ -128,7 +171,9 @@
             "description": "A personal expense tracker: a Telegram bot with an AI parser that understands English, Bangla and Banglish.",
             "applicationCategory": "FinanceApplication",
             "operatingSystem": "Telegram, Web",
-            "author": { "@id": "https://amrita.bd/#person" }
+            "author": {
+              "@id": "https://amrita.bd/#person"
+            }
           }
         }
       ]
@@ -139,7 +184,9 @@
       "name": "Custom app, browser extension and automation development",
       "serviceType": "Software development",
       "description": "Custom Chrome extensions, Telegram bots, small web apps, Mac utilities and AI-powered automations, built to order.",
-      "provider": { "@id": "https://amrita.bd/#person" },
+      "provider": {
+        "@id": "https://amrita.bd/#person"
+      },
       "areaServed": "Worldwide",
       "url": "https://amrita.bd/apps.html"
     }

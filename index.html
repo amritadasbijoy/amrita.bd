@@ -33,13 +33,12 @@
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
 <link rel="manifest" href="/site.webmanifest">
 
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<!-- Only the weights actually rendered. Plus Jakarta is used at 700/800 only
-     (400/500/600 were loading unused), and Inter needs 700/800 — without them
-     the browser synthesises fake bold, which renders noticeably worse. -->
-<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@700;800&family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/style.css?v=20261201d">
+<!-- Fonts are served from this site (two variable files) instead of Google
+     Fonts: no extra connections and no render-blocking third-party CSS. -->
+<link rel="preload" href="assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/plus-jakarta-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" as="image" href="assets/promo-poster.webp" type="image/webp" media="(min-width: 981px)" fetchpriority="high">
+<link rel="stylesheet" href="css/style.css?v=20261201e">
 
 <!-- Runs before first paint: marks that JS is alive so the stylesheet can opt
      into scroll animations. Without it the .reveal content stays fully visible,
@@ -113,7 +112,10 @@
         "https://www.linkedin.com/in/amritabijoy/",
         "https://www.facebook.com/amrita.bijoy",
         "https://github.com/amritadasbijoy"
-      ]
+      ],
+      "mainEntityOfPage": {
+        "@id": "https://amrita.bd/#webpage"
+      }
     },
     {
       "@type": [
@@ -336,6 +338,31 @@
       ]
     },
     {
+      "@type": "WebPage",
+      "@id": "https://amrita.bd/#webpage",
+      "url": "https://amrita.bd/",
+      "name": "Camtasia Screencast & Course Video Editor | Amrita Chandra Das",
+      "description": "Camtasia screencast and eLearning video editor for online courses, tutorials, software demos and training videos.",
+      "isPartOf": {
+        "@id": "https://amrita.bd/#website"
+      },
+      "about": {
+        "@id": "https://amrita.bd/#person"
+      },
+      "mainEntity": {
+        "@id": "https://amrita.bd/#service"
+      },
+      "primaryImageOfPage": {
+        "@type": "ImageObject",
+        "url": "https://amrita.bd/assets/og-image.png",
+        "width": 1200,
+        "height": 630
+      },
+      "inLanguage": "en-US",
+      "datePublished": "2026-08-15",
+      "dateModified": "2026-12-01"
+    },
+    {
       "@type": "WebSite",
       "@id": "https://amrita.bd/#website",
       "url": "https://amrita.bd/",
@@ -350,11 +377,13 @@
       "@id": "https://amrita.bd/#showreel",
       "name": "Amrita Chandra Das — Camtasia & Educational Video Editing Showreel",
       "description": "Showreel of Camtasia screencast, online course, software tutorial and motion graphics editing work by Amrita Chandra Das.",
-      "thumbnailUrl": "https://amrita.bd/assets/promo-poster.jpg",
+      "thumbnailUrl": [
+        "https://amrita.bd/assets/promo-poster.jpg"
+      ],
       "uploadDate": "2026-08-15",
       "duration": "PT52S",
       "contentUrl": "https://amrita.bd/assets/promo.mp4",
-      "embedUrl": "https://amrita.bd/#home",
+      "embedUrl": "https://amrita.bd/",
       "creator": {
         "@id": "https://amrita.bd/#person"
       },
@@ -764,6 +793,9 @@
 </script>
 <!-- Meta Pixel Code -->
 <script>
+// The pixel is ~200 KB of script. Loading it once the page has finished
+// keeps it out of the way of the first paint; the PageView still fires.
+function loadPixel() {
 !function(f,b,e,v,n,t,s)
 {if(f.fbq)return;n=f.fbq=function(){n.callMethod?
 n.callMethod.apply(n,arguments):n.queue.push(arguments)};
@@ -774,6 +806,9 @@ s.parentNode.insertBefore(t,s)}(window,document,'script',
 'https://connect.facebook.net/en_US/fbevents.js');
 fbq('init', '1742225429439307');
 fbq('track', 'PageView');
+}
+if (document.readyState === 'complete') setTimeout(loadPixel, 1500);
+else window.addEventListener('load', function () { setTimeout(loadPixel, 1500); });
 </script>
 <noscript><img height="1" width="1" style="display:none"
 src="https://www.facebook.com/tr?id=1742225429439307&ev=PageView&noscript=1"
@@ -877,12 +912,22 @@ src="https://www.facebook.com/tr?id=1742225429439307&ev=PageView&noscript=1"
                play — the poster image alone represents the video on load. -->
           <div class="video-shell" id="promoShell">
             <video id="promoVideo" preload="none" playsinline
-                   poster="assets/promo-poster.jpg"
                    aria-label="Showreel: Camtasia, Premiere Pro, After Effects and Descript editing work">
               <source id="promoSource" src="assets/promo.mp4" type="video/mp4">
               <p>Your browser can't play this video.
                  <a href="assets/promo.mp4">Download the showreel</a> instead.</p>
             </video>
+            <!-- Sets the poster for this screen size before first paint, so a
+                 phone never downloads the wide poster (or the reverse). -->
+            <script>
+              (function () {
+                var tall = window.matchMedia('(max-width: 680px)').matches;
+                document.getElementById('promoVideo').poster =
+                  tall ? 'assets/promo-poster-vertical.webp' : 'assets/promo-poster.webp';
+                if (tall) document.getElementById('promoShell').classList.add('is-vertical');
+              })();
+            </script>
+            <noscript><style>#promoVideo { background: url(assets/promo-poster.jpg) center / cover; }</style></noscript>
             <button type="button" class="video-play" id="promoPlay" aria-label="Play the showreel">
               <svg viewBox="0 0 24 24" width="30" height="30" aria-hidden="true" focusable="false">
                 <path d="M8 5v14l11-7z" fill="currentColor"/>
@@ -914,9 +959,12 @@ src="https://www.facebook.com/tr?id=1742225429439307&ev=PageView&noscript=1"
   <section class="section" id="about">
     <div class="container about-grid">
       <div class="about-avatar reveal">
-        <img src="assets/amrita.jpg" class="avatar-photo" width="560" height="560"
-             loading="lazy" decoding="async"
-             alt="Amrita Chandra Das, Camtasia and screencast video editor">
+        <picture>
+          <source type="image/webp" srcset="assets/amrita-220.webp 220w, assets/amrita-440.webp 440w" sizes="220px">
+          <img src="assets/amrita.jpg" class="avatar-photo" width="560" height="560"
+               loading="lazy" decoding="async"
+               alt="Amrita Chandra Das, Camtasia and screencast video editor">
+        </picture>
         <div class="avatar-ring" aria-hidden="true"></div>
       </div>
       <div class="about-copy reveal">
@@ -1261,15 +1309,15 @@ src="https://www.facebook.com/tr?id=1742225429439307&ev=PageView&noscript=1"
 
       <div class="grid portfolio-grid">
         <div class="card portfolio-card portfolio-featured reveal">
-          <div class="video-embed">
-            <iframe
-              src="https://www.youtube-nocookie.com/embed/1mNhMh4jEIw?list=PLMJTkd7Hz9X8B492IW5FLVIMpsdY07Vz3"
-              title="Featured video editing sample"
-              loading="lazy"
-              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-              allowfullscreen>
-            </iframe>
-          </div>
+          <!-- Thumbnail first: the YouTube player (about 1 MB) loads on click. -->
+          <a class="video-embed video-facade" id="featuredVideo"
+             href="https://www.youtube.com/watch?v=1mNhMh4jEIw&amp;list=PLMJTkd7Hz9X8B492IW5FLVIMpsdY07Vz3"
+             target="_blank" rel="noopener noreferrer"
+             data-embed="https://www.youtube-nocookie.com/embed/1mNhMh4jEIw?list=PLMJTkd7Hz9X8B492IW5FLVIMpsdY07Vz3&amp;autoplay=1&amp;rel=0"
+             aria-label="Play the featured sample: webinar and course edit">
+            <img src="assets/featured-sample.webp" alt="Featured sample: a webinar and course video edit" width="1280" height="720" loading="lazy" decoding="async">
+            <span class="work-play" aria-hidden="true"></span>
+          </a>
           <div class="portfolio-body">
             <span class="tag">Featured Sample</span>
             <h3>Webinar &amp; Course Edit</h3>
@@ -1962,7 +2010,7 @@ src="https://www.facebook.com/tr?id=1742225429439307&ev=PageView&noscript=1"
           <input type="hidden" name="subject" value="New project inquiry from amrita.bd">
           <input type="hidden" name="from_name" value="amrita.bd website">
           <!-- Honeypot: bots fill this, humans never see it -->
-          <input type="checkbox" name="botcheck" class="hp-field" tabindex="-1" autocomplete="off">
+          <input type="checkbox" name="botcheck" class="hp-field" tabindex="-1" autocomplete="off" aria-hidden="true" aria-label="Leave this box unchecked">
 
           <div class="form-grid">
             <label class="field">
@@ -2232,7 +2280,7 @@ src="https://www.facebook.com/tr?id=1742225429439307&ev=PageView&noscript=1"
   </div>
 </footer>
 
-<script src="js/script.js?v=20261201c"></script>
+<script src="js/script.js?v=20261201e"></script>
 <script>
 document.addEventListener('submit', function () {
   if (typeof fbq === 'function') fbq('track', 'Lead');
