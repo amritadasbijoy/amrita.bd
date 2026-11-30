@@ -1395,3 +1395,10 @@ html.js .hero .reveal { opacity: 1; transform: none; transition: none; }
 .dev-card h3 a { color: inherit; }
 .dev-card h3 a:hover { text-decoration: underline; }
 .service-card .card-link { margin-top: 12px; }
+
+/* Tech stack headings on apps.html are h3 (keeps the heading order valid) */
+.skill-group h3 {
+  font-size: .78rem; font-weight: 800; letter-spacing: .06em; text-transform: uppercase;
+  color: var(--accent); margin-bottom: 14px;
+  padding-bottom: 10px; border-bottom: 1px solid var(--border);
+}

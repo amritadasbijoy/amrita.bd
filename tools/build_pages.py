@@ -9,7 +9,7 @@ import html
 import json
 
 SITE = "https://amrita.bd"
-VER = "20261201g"          # bump when css/style.css or js/pages.js changes
+VER = "20261201h"          # bump when css/style.css or js/pages.js changes
 TODAY = "2026-12-01"
 PERSON = {"@id": SITE + "/#person"}
 
