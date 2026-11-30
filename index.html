@@ -38,7 +38,7 @@
 <link rel="preload" href="assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/plus-jakarta-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" as="image" href="assets/promo-poster.webp" type="image/webp" media="(min-width: 981px)" fetchpriority="high">
-<link rel="stylesheet" href="css/style.css?v=20261201e">
+<link rel="stylesheet" href="css/style.css?v=20261201f">
 
 <!-- Runs before first paint: marks that JS is alive so the stylesheet can opt
      into scroll animations. Without it the .reveal content stays fully visible,
@@ -807,12 +807,17 @@ s.parentNode.insertBefore(t,s)}(window,document,'script',
 fbq('init', '1742225429439307');
 fbq('track', 'PageView');
 }
-if (document.readyState === 'complete') setTimeout(loadPixel, 1500);
-else window.addEventListener('load', function () { setTimeout(loadPixel, 1500); });
+// The pixel only loads after the visitor accepts cookies in the banner.
+// The choice is remembered in this browser; "Cookie settings" in the footer
+// reopens the banner.
+function pixelWhenReady() {
+  if (document.readyState === 'complete') setTimeout(loadPixel, 1500);
+  else window.addEventListener('load', function () { setTimeout(loadPixel, 1500); });
+}
+var cookieChoice = null;
+try { cookieChoice = localStorage.getItem('cookieConsent'); } catch (e) {}
+if (cookieChoice === 'yes') pixelWhenReady();
 </script>
-<noscript><img height="1" width="1" style="display:none"
-src="https://www.facebook.com/tr?id=1742225429439307&ev=PageView&noscript=1"
-/></noscript>
 <!-- End Meta Pixel Code -->
 </head>
 <body>
@@ -2273,6 +2278,7 @@ src="https://www.facebook.com/tr?id=1742225429439307&ev=PageView&noscript=1"
       <h3>Contact</h3>
       <a href="mailto:me@amrita.bd">me@amrita.bd</a>
       <a href="privacy.html">Privacy Policy</a>
+      <a href="#cookie-settings" id="cookieSettings">Cookie settings</a>
     </div>
   </div>
   <div class="container footer-bottom">
@@ -2280,7 +2286,44 @@ src="https://www.facebook.com/tr?id=1742225429439307&ev=PageView&noscript=1"
   </div>
 </footer>
 
-<script src="js/script.js?v=20261201e"></script>
+<!-- ===== COOKIE CONSENT ===== -->
+<div class="cookie-banner" id="cookieBanner" role="region" aria-label="Cookie consent" hidden>
+  <p>This site uses the Meta Pixel to measure how my ads perform. It sets cookies only if you accept.
+    <a href="privacy.html">Privacy Policy</a></p>
+  <div class="cookie-actions">
+    <button type="button" class="btn btn-outline btn-sm" id="cookieDecline">Decline</button>
+    <button type="button" class="btn btn-primary btn-sm" id="cookieAccept">Accept</button>
+  </div>
+</div>
+<script>
+(function () {
+  var banner = document.getElementById('cookieBanner');
+  function save(value) {
+    try { localStorage.setItem('cookieConsent', value); } catch (e) {}
+    banner.hidden = true;
+  }
+  document.getElementById('cookieAccept').addEventListener('click', function () {
+    save('yes');
+    if (typeof fbq !== 'function') loadPixel();
+  });
+  document.getElementById('cookieDecline').addEventListener('click', function () {
+    var had = cookieChoice === 'yes' || typeof fbq === 'function';
+    save('no');
+    // If the pixel was already running, a reload is the clean way to stop it.
+    if (had) location.reload();
+  });
+  function open() { banner.hidden = false; }
+  document.getElementById('cookieSettings').addEventListener('click', function (e) {
+    e.preventDefault();
+    open();
+    document.getElementById('cookieAccept').focus();
+  });
+  if (cookieChoice !== 'yes' && cookieChoice !== 'no') open();
+  if (location.hash === '#cookie-settings') open();
+})();
+</script>
+
+<script src="js/script.js?v=20261201f"></script>
 <script>
 document.addEventListener('submit', function () {
   if (typeof fbq === 'function') fbq('track', 'Lead');

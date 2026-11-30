@@ -1323,3 +1323,18 @@ html.js .hero .reveal { opacity: 1; transform: none; transition: none; }
 .video-facade .work-play::after { left: 31px; top: 24px; border-width: 14px 0 14px 22px; }
 .video-facade:hover .work-play { transform: translate(-50%, -50%) scale(1.08); }
 .notfound { min-height: 62vh; }
+
+/* ============ Cookie consent banner ============ */
+.cookie-banner {
+  position: fixed; left: 20px; bottom: 20px; z-index: 200;
+  width: min(420px, calc(100vw - 40px));
+  background: var(--surface); border: 1px solid var(--border);
+  border-radius: var(--radius); padding: 18px 20px;
+  box-shadow: var(--shadow-lg);
+}
+.cookie-banner[hidden] { display: none; }
+.cookie-banner p { font-size: .9rem; color: var(--text-muted); }
+.cookie-banner p a { color: var(--accent); font-weight: 600; text-decoration: underline; }
+.cookie-actions { display: flex; gap: 10px; margin-top: 14px; }
+.cookie-actions .btn { flex: 1; }
+@media (max-width: 680px) { .cookie-banner { left: 12px; bottom: 12px; width: calc(100vw - 24px); } }
