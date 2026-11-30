@@ -1,0 +1,10 @@
+# Tell browsers to check for a new version of the pages on every visit.
+# Without this they guess how long to keep a page and can show an old copy
+# for hours after an update. The check is cheap: if nothing changed the
+# server answers "not modified" and the saved copy is used.
+# CSS, JS and images keep their long cache; their links carry a version tag.
+<IfModule mod_headers.c>
+  <FilesMatch "\.(html|xml|webmanifest)$">
+    Header set Cache-Control "no-cache"
+  </FilesMatch>
+</IfModule>
