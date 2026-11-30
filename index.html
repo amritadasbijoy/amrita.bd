@@ -39,7 +39,7 @@
      (400/500/600 were loading unused), and Inter needs 700/800 — without them
      the browser synthesises fake bold, which renders noticeably worse. -->
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@700;800&family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/style.css?v=20261201b">
+<link rel="stylesheet" href="css/style.css?v=20261201c">
 
 <!-- Runs before first paint: marks that JS is alive so the stylesheet can opt
      into scroll animations. Without it the .reveal content stays fully visible,
@@ -58,8 +58,11 @@
         "Amrita Bijoy",
         "Amrita Das"
       ],
-      "jobTitle": "Camtasia & Screencast Video Editor",
-      "description": "Camtasia and screencast video editor specialising in educational video — online courses, software tutorials, eLearning modules and training content. Editing professionally since 2017.",
+      "jobTitle": [
+        "Camtasia & Screencast Video Editor",
+        "App & Automation Developer"
+      ],
+      "description": "Camtasia and screencast video editor specialising in educational video — online courses, software tutorials, eLearning modules and training content. Editing professionally since 2017. Also builds apps and tools: Chrome extensions, Mac and Android apps, Telegram bots and AI automations.",
       "email": "mailto:me@amrita.bd",
       "url": "https://amrita.bd/",
       "image": "https://amrita.bd/assets/amrita.jpg",
@@ -88,7 +91,16 @@
         "Python",
         "JavaScript",
         "AI-Assisted Software Development",
-        "Workflow Automation"
+        "Workflow Automation",
+        "Swift",
+        "Kotlin",
+        "React",
+        "Next.js",
+        "FastAPI",
+        "PostgreSQL",
+        "Docker",
+        "LLM Integration",
+        "OCR"
       ],
       "knowsLanguage": "English",
       "award": [
@@ -311,6 +323,14 @@
           "acceptedAnswer": {
             "@type": "Answer",
             "text": "Upwork, Fiverr, or directly via the order form on this site — whichever works best for your workflow and payment preference."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Do you build custom apps and tools too?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. I build Chrome extensions, Telegram bots, small web apps, Mac and Android utilities and AI automations. Several are public products, including a Chrome Web Store extension and an open-source Mac app. Send me the task you want automated for a fixed quote."
           }
         }
       ]
@@ -776,7 +796,7 @@ src="https://www.facebook.com/tr?id=1742225429439307&ev=PageView&noscript=1"
       <a href="#pricing" class="nav-link">Pricing</a>
       <a href="#process" class="nav-link">Process</a>
       <a href="#faq" class="nav-link">FAQ</a>
-      <a href="apps.html" class="nav-link">Apps</a>
+      <a href="#apps" class="nav-link">Apps</a>
       <a href="#hire" class="nav-link">Contact</a>
     </nav>
 
@@ -809,6 +829,8 @@ src="https://www.facebook.com/tr?id=1742225429439307&ev=PageView&noscript=1"
           <a href="#order-form" class="btn btn-primary">Get a Free Quote</a>
           <a href="#portfolio" class="btn btn-outline">View Sample Work</a>
         </div>
+        <p class="hero-also">Also a developer: I build apps, browser extensions and AI tools.
+          <a href="#apps">See what I've built</a></p>
 
         <div class="hero-stats">
           <!-- Real values live in the HTML so crawlers, social previews and
@@ -898,11 +920,17 @@ src="https://www.facebook.com/tr?id=1742225429439307&ev=PageView&noscript=1"
           have to come away understanding the thing. So I edit for clean pacing and structured flow, clear audio
           and distraction-free visuals, and visual elements that support the teaching instead of decorating it.
         </p>
+        <p>
+          I also build software. When a job is slow or repetitive I write a tool for it, and several of those
+          tools are now public products: a Chrome extension on the Chrome Web Store, a Mac app, an Android app
+          and AI-powered bots. <a href="#apps">See the apps and tools I've built</a>.
+        </p>
         <ul class="check-list">
           <li>Editing professionally since 2017 — 147+ jobs and 3,000+ tracked hours</li>
           <li>Reliable, fast delivery with a long-term collaboration mindset</li>
           <li>Comfortable with technical tutorials, webinars, and long-form video</li>
           <li>AI tools used selectively — captions, filler-word passes, audio repair</li>
+          <li>Developer too — shipped apps for Chrome, Mac, Android and Telegram</li>
         </ul>
       </div>
     </div>
@@ -1648,6 +1676,100 @@ src="https://www.facebook.com/tr?id=1742225429439307&ev=PageView&noscript=1"
     </div>
   </section>
 
+  <!-- ===== APPS & TOOLS ===== -->
+  <section class="section section-dark" id="apps">
+    <div class="container">
+      <div class="section-head reveal">
+        <p class="section-eyebrow">Apps &amp; Tools</p>
+        <h2>I also build apps, browser extensions &amp; AI tools</h2>
+        <p class="section-sub">Not side experiments: finished, documented products that people install and use.
+          I build custom tools and automations for clients too.</p>
+      </div>
+
+      <div class="grid dev-grid reveal">
+          <article class="dev-card">
+            <p class="dev-kind">Chrome extension</p>
+            <h3>Indian Visa Form Helper</h3>
+            <p>Fills the official Indian visa application from saved details, with passport OCR. Live on the Chrome Web Store.</p>
+            <a href="https://chromewebstore.google.com/detail/janilojppmedlpmlkheleblglanlmfpe" target="_blank" rel="noopener noreferrer" class="dev-link">Chrome Web Store &rarr;</a>
+          </article>
+          <article class="dev-card">
+            <p class="dev-kind">Mac app</p>
+            <h3>CoreGlance</h3>
+            <p>An open-source menu bar system monitor for Apple Silicon Macs, written in Swift and SwiftUI.</p>
+            <a href="https://github.com/amritadasbijoy/CoreGlance" target="_blank" rel="noopener noreferrer" class="dev-link">View on GitHub &rarr;</a>
+          </article>
+          <article class="dev-card">
+            <p class="dev-kind">Android · Server · Web</p>
+            <h3>SMS Bridge</h3>
+            <p>Read your phone's SMS on any computer, end-to-end encrypted. Like WhatsApp Web, for text messages.</p>
+            <a href="https://sms.techistbd.com" target="_blank" rel="noopener noreferrer" class="dev-link">Open SMS Bridge &rarr;</a>
+          </article>
+          <article class="dev-card">
+            <p class="dev-kind">Telegram bot · AI</p>
+            <h3>Khoroch</h3>
+            <p>An expense tracker you talk to. An AI parser understands English, Bangla and Banglish messages.</p>
+            <a href="apps.html" class="dev-link">Read more &rarr;</a>
+          </article>
+      </div>
+
+      <div class="dev-stack reveal">
+        <h3>Tech expertise</h3>
+        <div class="grid dev-groups">
+          <div class="dev-group">
+            <h4>Languages</h4>
+            <ul>
+              <li>JavaScript</li>
+              <li>Python</li>
+              <li>Swift</li>
+              <li>Kotlin</li>
+              <li>SQL</li>
+              <li>HTML &amp; CSS</li>
+              <li>Lua</li>
+            </ul>
+          </div>
+          <div class="dev-group">
+            <h4>Platforms &amp; frameworks</h4>
+            <ul>
+              <li>Chrome extensions (Manifest V3)</li>
+              <li>macOS apps (SwiftUI)</li>
+              <li>Android apps</li>
+              <li>Telegram bots</li>
+              <li>React &amp; Next.js</li>
+              <li>FastAPI</li>
+            </ul>
+          </div>
+          <div class="dev-group">
+            <h4>AI &amp; automation</h4>
+            <ul>
+              <li>LLM integration</li>
+              <li>Prompt engineering</li>
+              <li>OCR pipelines</li>
+              <li>AI-assisted development with Claude</li>
+              <li>Video automation (FFmpeg, Remotion)</li>
+            </ul>
+          </div>
+          <div class="dev-group">
+            <h4>Shipping &amp; infrastructure</h4>
+            <ul>
+              <li>PostgreSQL</li>
+              <li>Docker</li>
+              <li>GitHub Actions</li>
+              <li>Automated tests</li>
+              <li>VPS &amp; Cloudflare</li>
+              <li>Chrome Web Store publishing</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <div class="dev-actions reveal">
+        <a href="apps.html" class="btn btn-primary">See All Apps &amp; Tools</a>
+        <a href="#order-form" class="btn btn-outline-light">Get a Custom Tool Built</a>
+      </div>
+    </div>
+  </section>
+
   <!-- ===== TESTIMONIALS ===== -->
   <section class="section section-alt" id="testimonials">
     <div class="container">
@@ -1881,20 +2003,16 @@ src="https://www.facebook.com/tr?id=1742225429439307&ev=PageView&noscript=1"
     <div class="container">
       <div class="section-head reveal">
         <p class="section-eyebrow">Beyond Video Editing</p>
-        <h2>Also building apps, AI tools &amp; automation</h2>
-        <p class="section-sub">When I'm not editing, I build software: browser extensions, Mac and Android apps,
-          Telegram bots and AI automations. Custom tools are a service I offer —
-          <a href="apps.html">see the apps I've built</a>.</p>
+        <h2>Also into AI, automation &amp; self-hosting</h2>
+        <p class="section-sub">The home-lab side of the same curiosity: local AI models, self-hosted servers and
+          automation. It is also what <a href="#apps">my apps</a> run on.</p>
       </div>
 
       <!-- Tabs (WAI-ARIA pattern). The tablist only appears once JS confirms it
            can drive it; without JS every panel simply renders stacked. -->
       <div class="beyond reveal">
         <div class="beyond-tabs" role="tablist" aria-label="Other things I work on">
-          <button class="beyond-tab" role="tab" id="bt-apps" aria-controls="bp-apps" aria-selected="true" tabindex="0">
-            <span aria-hidden="true"><svg class="icon" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" ><path d="m16 18 6-6-6-6" /><path d="m8 6-6 6 6 6" /></svg></span> Apps &amp; Tools
-          </button>
-          <button class="beyond-tab" role="tab" id="bt-ai" aria-controls="bp-ai" aria-selected="false" tabindex="-1">
+          <button class="beyond-tab" role="tab" id="bt-ai" aria-controls="bp-ai" aria-selected="true" tabindex="0">
             <span aria-hidden="true"><svg class="icon" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" ><path d="M12 8V4H8" /><rect width="16" height="12" x="4" y="8" rx="2" /><path d="M2 14h2" /><path d="M20 14h2" /><path d="M15 13v2" /><path d="M9 13v2" /></svg></span> AI &amp; Automation
           </button>
           <button class="beyond-tab" role="tab" id="bt-devops" aria-controls="bp-devops" aria-selected="false" tabindex="-1">
@@ -1912,18 +2030,6 @@ src="https://www.facebook.com/tr?id=1742225429439307&ev=PageView&noscript=1"
         </div>
 
         <div class="beyond-panels">
-          <div class="beyond-panel" role="tabpanel" id="bp-apps" aria-labelledby="bt-apps" tabindex="0">
-            <h3><span aria-hidden="true"><svg class="icon" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" ><path d="m16 18 6-6-6-6" /><path d="m8 6-6 6 6 6" /></svg></span> Apps &amp; Tools</h3>
-            <p>Real products, built and shipped: a Chrome extension on the Chrome Web Store, an open-source Mac
-              menu bar app, an end-to-end encrypted Android SMS app, an AI writing tool and an AI-powered
-              Telegram bot. I build custom tools for clients too.</p>
-            <ul class="beyond-tags">
-              <li>Chrome extensions</li><li>Swift / SwiftUI</li><li>Android apps</li><li>Telegram bots</li>
-              <li>Python</li><li>JavaScript</li><li>PostgreSQL</li><li>AI-assisted development</li>
-              <li>Claude</li><li>LLM integrations</li><li>OCR</li><li>GitHub Actions</li>
-            </ul>
-            <p class="beyond-more"><a href="apps.html" class="btn btn-outline btn-sm">See the apps I've built</a></p>
-          </div>
           <div class="beyond-panel" role="tabpanel" id="bp-ai" aria-labelledby="bt-ai" tabindex="0">
             <h3><span aria-hidden="true"><svg class="icon" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" ><path d="M12 8V4H8" /><rect width="16" height="12" x="4" y="8" rx="2" /><path d="M2 14h2" /><path d="M20 14h2" /><path d="M15 13v2" /><path d="M9 13v2" /></svg></span> AI &amp; Automation</h3>
             <p>Running models locally, wiring them into workflows, and automating the boring parts of my own
@@ -2041,6 +2147,13 @@ src="https://www.facebook.com/tr?id=1742225429439307&ev=PageView&noscript=1"
           <div class="faq-answer" id="faq-a6" role="region" aria-labelledby="faq-q6"><p>Upwork, Fiverr, or directly via the order form on this site — whichever works
             best for your workflow and payment preference.</p></div>
         </div>
+        <div class="faq-item">
+          <button class="faq-question" id="faq-q-apps" aria-expanded="false" aria-controls="faq-a-apps">Do you build custom apps and tools too? <span class="faq-icon">+</span></button>
+          <div class="faq-answer" id="faq-a-apps" role="region" aria-labelledby="faq-q-apps"><p>Yes. I build Chrome extensions, Telegram bots, small web apps, Mac and
+            Android utilities and AI automations. Several are public products you can try, including a Chrome
+            Web Store extension and an open-source Mac app. See the <a href="apps.html">apps and tools page</a>,
+            then send me the task you want automated for a fixed quote.</p></div>
+        </div>
       </div>
     </div>
   </section>
@@ -2106,7 +2219,7 @@ src="https://www.facebook.com/tr?id=1742225429439307&ev=PageView&noscript=1"
   </div>
 </footer>
 
-<script src="js/script.js?v=20261201b"></script>
+<script src="js/script.js?v=20261201c"></script>
 <script>
 document.addEventListener('submit', function () {
   if (typeof fbq === 'function') fbq('track', 'Lead');
