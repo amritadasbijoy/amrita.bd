@@ -224,6 +224,69 @@ if (timelineSteps.length) {
   timelineSteps.forEach((step) => timelineObserver.observe(step));
 }
 
+// ============ Portfolio video gallery ============
+// Filter buttons show one type at a time. Clicking a card plays the video in
+// a dialog; the YouTube player is only created at that moment. If <dialog>
+// is unsupported the card stays a normal link to YouTube.
+const workFilters = Array.from(document.querySelectorAll('.work-filter'));
+const workItems = Array.from(document.querySelectorAll('.work-item'));
+const workDialog = document.getElementById('workDialog');
+const workPlayer = document.getElementById('workPlayer');
+
+if (workFilters.length && workItems.length) {
+  const filterBar = workFilters[0].parentElement;
+  const applyWorkFilter = (filter) => {
+    workFilters.forEach((btn) => {
+      btn.setAttribute('aria-pressed', String(btn.dataset.filter === filter));
+    });
+    workItems.forEach((item) => {
+      const show =
+        filter === 'all' ||
+        (filter === 'featured' ? item.hasAttribute('data-featured') : item.dataset.cat === filter);
+      item.hidden = !show;
+    });
+  };
+  workFilters.forEach((btn) => {
+    btn.addEventListener('click', () => applyWorkFilter(btn.dataset.filter));
+  });
+  filterBar.hidden = false;
+  applyWorkFilter('featured');
+}
+
+if (workDialog && workPlayer && typeof workDialog.showModal === 'function') {
+  const closeWork = () => {
+    workPlayer.innerHTML = '';
+    if (workDialog.open) workDialog.close();
+  };
+  document.querySelectorAll('.work-card[data-video]').forEach((card) => {
+    card.addEventListener('click', (e) => {
+      if (e.metaKey || e.ctrlKey || e.shiftKey || e.button !== 0) return;
+      e.preventDefault();
+      const frame = document.createElement('iframe');
+      frame.src =
+        'https://www.youtube-nocookie.com/embed/' +
+        encodeURIComponent(card.dataset.video) +
+        '?autoplay=1&rel=0';
+      frame.title = card.querySelector('.work-title').textContent;
+      frame.allow = 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture';
+      frame.allowFullscreen = true;
+      workPlayer.innerHTML = '';
+      workPlayer.appendChild(frame);
+      workDialog.classList.toggle('is-vertical', card.hasAttribute('data-vertical'));
+      workDialog.showModal();
+    });
+  });
+  document.getElementById('workClose').addEventListener('click', closeWork);
+  // A click on the backdrop lands on the dialog element itself.
+  workDialog.addEventListener('click', (e) => {
+    if (e.target === workDialog) closeWork();
+  });
+  // Esc closes the dialog natively; make sure the video stops too.
+  workDialog.addEventListener('close', () => {
+    workPlayer.innerHTML = '';
+  });
+}
+
 // ============ "Beyond video editing" tabs ============
 // WAI-ARIA tabs pattern: roving tabindex so Tab enters/leaves the group once,
 // and arrow keys move between tabs inside it.
