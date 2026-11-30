@@ -28,13 +28,13 @@
   /* Decorative / gradient-filled display text. Orange end darkened from
      #f97316 (2.8:1 on white) to #ea580c (3.6:1) so large gradient text clears
      the 3:1 bar. */
-  --accent-gradient: linear-gradient(135deg, #7c3aed 0%, #ec4899 55%, #ea580c 100%);
+  --accent-gradient: linear-gradient(#7c3aed, #7c3aed); /* rebrand: one solid signature violet */
 
   /* For surfaces that carry WHITE TEXT (buttons, badges, the CTA banner).
      White on the bright gradient measured 3.5:1 over the pink and 2.8:1 over
      the orange — both fail. Every stop here clears 4.5:1 against white. */
-  --accent-gradient-strong: linear-gradient(135deg, #6d28d9 0%, #be185d 100%);
-  --accent-gradient-soft: linear-gradient(135deg, rgba(124, 58, 237, .1), rgba(236, 72, 153, .1));
+  --accent-gradient-strong: linear-gradient(#6d28d9, #6d28d9);
+  --accent-gradient-soft: linear-gradient(rgba(124, 58, 237, .1), rgba(124, 58, 237, .1));
   --success: #10b981;
 
   --radius-lg: 22px;
@@ -153,8 +153,9 @@ h3 { font-size: 1.15rem; }
   border-bottom: 1px solid var(--border);
 }
 .nav-inner { display: flex; align-items: center; justify-content: space-between; gap: 20px; }
-.logo { font-family: var(--font-head); font-weight: 800; font-size: 1.25rem; color: var(--text); }
-.logo span { color: var(--accent-2); }
+.logo { display: inline-flex; align-items: center; line-height: 0; }
+.logo img { height: 36px; width: auto; display: block; }
+@media (max-width: 600px) { .logo img { height: 30px; } }
 .nav-links { display: flex; gap: 28px; }
 .nav-link { color: var(--text-muted); font-size: .93rem; font-weight: 600; transition: color .15s ease; }
 .nav-link:hover { color: var(--accent); }
@@ -185,8 +186,8 @@ h3 { font-size: 1.15rem; }
   z-index: -1;
 }
 .blob-1 { width: 480px; height: 480px; top: -180px; right: -120px; background: radial-gradient(circle, #c4b5fd, transparent 70%); }
-.blob-2 { width: 380px; height: 380px; top: 120px; left: -160px; background: radial-gradient(circle, #fbcfe8, transparent 70%); }
-.blob-3 { width: 320px; height: 320px; bottom: -140px; right: 180px; background: radial-gradient(circle, #fed7aa, transparent 70%); }
+.blob-2 { width: 380px; height: 380px; top: 120px; left: -160px; background: radial-gradient(circle, #ddd6fe, transparent 70%); }
+.blob-3 { width: 320px; height: 320px; bottom: -140px; right: 180px; background: radial-gradient(circle, #ede9fe, transparent 70%); }
 
 .hero-inner {
   display: grid;
@@ -196,9 +197,9 @@ h3 { font-size: 1.15rem; }
 }
 .eyebrow {
   display: inline-block;
-  color: var(--accent-2-text);
-  background: rgba(236, 72, 153, .1);
-  border: 1px solid rgba(236, 72, 153, .25);
+  color: var(--accent-strong, #6d28d9);
+  background: rgba(124, 58, 237, .08);
+  border: 1px solid rgba(124, 58, 237, .22);
   padding: 6px 14px;
   border-radius: 999px;
   font-size: .8rem;
@@ -411,9 +412,6 @@ h3 { font-size: 1.15rem; }
   background: var(--accent-gradient-soft);
 }
 .services-grid .card:nth-child(4n+1) .service-icon { background: rgba(124, 58, 237, .1); }
-.services-grid .card:nth-child(4n+2) .service-icon { background: rgba(236, 72, 153, .1); }
-.services-grid .card:nth-child(4n+3) .service-icon { background: rgba(249, 115, 22, .1); }
-.services-grid .card:nth-child(4n+4) .service-icon { background: rgba(6, 182, 212, .1); }
 .service-card h3 { margin-bottom: 8px; }
 .service-card p { color: var(--text-muted); font-size: .92rem; }
 
@@ -610,7 +608,7 @@ html.js .beyond-panel { animation: panelIn .28s ease both; }
    shrinks the flex-centered content box) rather than the shared box center —
    otherwise both sides' text would center on the same midpoint and clip
    into each other right where the divider sits. */
-.compare-after { background: linear-gradient(135deg, #f5f3ff, #fdf2f8); padding-left: 50%; }
+.compare-after { background: #f5f3ff; padding-left: 50%; }
 .compare-before {
   background: linear-gradient(135deg, #e9eaef, #dfe1e8);
   padding-right: 50%;
@@ -718,9 +716,6 @@ html.js .beyond-panel { animation: panelIn .28s ease both; }
   padding: 5px 11px; border-radius: 999px;
   background: rgba(124, 58, 237, .08); color: #6d28d9;
 }
-.timeline-tools li:nth-child(4n+2) { background: rgba(190, 24, 93, .08); color: #be185d; }
-.timeline-tools li:nth-child(4n+3) { background: rgba(194, 65, 12, .09); color: #c2410c; }
-.timeline-tools li:nth-child(4n+4) { background: rgba(14, 116, 144, .1); color: #0e7490; }
 
 /* Portfolio */
 .portfolio-card { padding: 0; overflow: hidden; }
@@ -1083,3 +1078,59 @@ html.js .reveal.in-view { opacity: 1; transform: translateY(0); }
   .compare-detail { font-size: .74rem; }
   .compare-handle-grip { width: 36px; height: 36px; font-size: .95rem; }
 }
+
+/* ---- Rebrand 2026-09: line icons (Lucide, ISC) replacing emoji ---- */
+.icon { width: 1em; height: 1em; display: inline-block; vertical-align: -0.14em; flex-shrink: 0; }
+.service-icon { color: var(--accent); font-size: 1.45rem; }
+.timeline-icon { color: var(--accent); font-size: 1.2rem; display: inline-flex; }
+.compare-icon { color: var(--accent); }
+.compare-before .compare-icon { color: var(--text-muted); }
+.portfolio-link-icon-accent { color: var(--accent); }
+.floating-badge .icon { color: var(--accent); margin-right: 2px; }
+.beyond-tab .icon, .beyond-panel h3 .icon { color: var(--accent); margin-right: 4px; }
+.beyond-tab[aria-selected="true"] .icon { color: inherit; }
+
+/* ============ Apps & Tools page (apps.html) ============ */
+.apps-hero { padding-top: 160px; padding-bottom: 72px; }
+.apps-hero-inner { max-width: 760px; }
+.apps-hero-inner h1 { font-size: clamp(2.1rem, 4.6vw, 3.1rem); line-height: 1.12; margin-top: 10px; }
+.apps-lead { color: var(--text-muted); font-size: 1.08rem; margin-top: 20px; max-width: 62ch; }
+.apps-hero-cta { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 30px; }
+
+.apps-grid { grid-template-columns: repeat(2, 1fr); }
+.app-card { display: flex; flex-direction: column; }
+.app-kind {
+  font-size: .78rem; font-weight: 700; letter-spacing: .04em; text-transform: uppercase;
+  color: var(--accent-strong, #6d28d9); margin-bottom: 10px;
+}
+.app-card h3 { font-size: 1.25rem; margin-bottom: 10px; }
+.app-card > p { color: var(--text-muted); font-size: .95rem; }
+.app-points { margin: 16px 0 0; padding: 0; display: flex; flex-direction: column; gap: 8px; }
+.app-points li {
+  list-style: none; position: relative; padding-left: 22px;
+  color: var(--text-muted); font-size: .92rem;
+}
+.app-points li::before {
+  content: ""; position: absolute; left: 2px; top: .55em;
+  width: 8px; height: 8px; border-radius: 50%; background: var(--accent);
+}
+.app-card .beyond-tags li { background: var(--bg-alt); }
+.app-links { display: flex; flex-wrap: wrap; gap: 10px; margin-top: auto; padding-top: 22px; }
+.app-card-cta { background: var(--surface-tint); border-style: dashed; border-color: rgba(124, 58, 237, .35); }
+
+.apps-services { grid-template-columns: repeat(3, 1fr); }
+.apps-how-list { max-width: 760px; margin: 0 auto; }
+.cta-banner h2 { color: #fff; margin-bottom: 26px; }
+.cta-actions { display: flex; flex-wrap: wrap; gap: 14px; justify-content: center; }
+
+/* Link out of the homepage "Beyond" tab to the apps page */
+.beyond-more { margin-top: 20px; }
+
+@media (max-width: 900px) {
+  .apps-grid, .apps-services { grid-template-columns: 1fr; }
+  .apps-hero { padding-top: 130px; }
+}
+@media (min-width: 901px) and (max-width: 1100px) {
+  .apps-services { grid-template-columns: repeat(2, 1fr); }
+}
+.section-sub a { color: var(--accent); font-weight: 600; text-decoration: underline; }
