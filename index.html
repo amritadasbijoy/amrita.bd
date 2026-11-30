@@ -38,7 +38,7 @@
 <link rel="preload" href="assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/plus-jakarta-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" as="image" href="assets/promo-poster.webp" type="image/webp" media="(min-width: 981px)" fetchpriority="high">
-<link rel="stylesheet" href="css/style.css?v=20261201f">
+<link rel="stylesheet" href="css/style.css?v=20261201g">
 
 <!-- Runs before first paint: marks that JS is alive so the stylesheet can opt
      into scroll animations. Without it the .reveal content stays fully visible,
@@ -115,6 +115,14 @@
       ],
       "mainEntityOfPage": {
         "@id": "https://amrita.bd/#webpage"
+      },
+      "address": {
+        "@type": "PostalAddress",
+        "addressCountry": "BD"
+      },
+      "nationality": {
+        "@type": "Country",
+        "name": "Bangladesh"
       }
     },
     {
@@ -249,6 +257,10 @@
           "priceCurrency": "USD",
           "unitCode": "HUR"
         }
+      },
+      "address": {
+        "@type": "PostalAddress",
+        "addressCountry": "BD"
       }
     },
     {
@@ -776,21 +788,6 @@
 }
 </script>
 
-<!-- Cloudflare Web Analytics — cookieless, so no consent banner is required.
-     SETUP: dash.cloudflare.com → Web Analytics → add amrita.bd → copy the token,
-     then paste it over YOUR-CLOUDFLARE-TOKEN below. The beacon only loads once a
-     real token is present, so an unconfigured site ships no console errors. -->
-<script>
-  (function () {
-    var token = 'YOUR-CLOUDFLARE-TOKEN';
-    if (token === 'YOUR-' + 'CLOUDFLARE-TOKEN') return; // not set up yet
-    var b = document.createElement('script');
-    b.defer = true;
-    b.src = 'https://static.cloudflareinsights.com/beacon.min.js';
-    b.setAttribute('data-cf-beacon', JSON.stringify({ token: token }));
-    document.head.appendChild(b);
-  })();
-</script>
 <!-- Meta Pixel Code -->
 <script>
 // The pixel is ~200 KB of script. Loading it once the page has finished
@@ -979,7 +976,8 @@ if (cookieChoice === 'yes') pixelWhenReady();
           I'm <strong>Amrita Chandra Das</strong>, a Camtasia and screencast video editor working with
           educational content since <strong>2017</strong>. Most of that time has gone into eLearning — Camtasia
           screencasts, Udemy courses, LMS modules and software training videos. A large share of my work comes from
-          clients who've been sending me footage for years rather than one-off jobs.
+          clients who've been sending me footage for years rather than one-off jobs. I am based in
+          Bangladesh and work with clients worldwide.
         </p>
         <p>
           Educational video has a specific job to do: someone has to still be watching at minute forty, and they
@@ -1017,11 +1015,13 @@ if (cookieChoice === 'yes') pixelWhenReady();
           <div class="service-icon" aria-hidden="true"><svg class="icon" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" ><rect width="20" height="14" x="2" y="3" rx="2" /><line x1="8" x2="16" y1="21" y2="21" /><line x1="12" x2="12" y1="17" y2="21" /></svg></div>
           <h3>Camtasia &amp; Screencast Editing</h3>
           <p>Software tutorials, walkthroughs, and training videos edited for clarity and flow.</p>
+          <a class="card-link" href="camtasia-video-editing.html">Camtasia editing service &rarr;</a>
         </div>
         <div class="card service-card reveal">
           <div class="service-icon" aria-hidden="true"><svg class="icon" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" ><path d="M21.42 10.922a1 1 0 0 0-.019-1.838L12.83 5.18a2 2 0 0 0-1.66 0L2.6 9.08a1 1 0 0 0 0 1.832l8.57 3.908a2 2 0 0 0 1.66 0z" /><path d="M22 10v6" /><path d="M6 12.5V16a6 3 0 0 0 12 0v-3.5" /></svg></div>
           <h3>Online Course &amp; Educational Video</h3>
           <p>Udemy, LMS, and structured lesson editing built around how people actually learn.</p>
+          <a class="card-link" href="online-course-video-editing.html">Course editing service &rarr;</a>
         </div>
         <div class="card service-card reveal">
           <div class="service-icon" aria-hidden="true"><svg class="icon" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" ><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" /><circle cx="9" cy="7" r="4" /><path d="M22 21v-2a4 4 0 0 0-3-3.87" /><path d="M16 3.13a4 4 0 0 1 0 7.75" /></svg></div>
@@ -1042,6 +1042,7 @@ if (cookieChoice === 'yes') pixelWhenReady();
           <div class="service-icon" aria-hidden="true"><svg class="icon" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" ><path d="M4.5 16.5c-1.5 1.26-2 5-2 5s3.74-.5 5-2c.71-.84.7-2.13-.09-2.91a2.18 2.18 0 0 0-2.91-.09z" /><path d="m12 15-3-3a22 22 0 0 1 2-3.95A12.88 12.88 0 0 1 22 2c0 2.72-.78 7.5-6 11a22.35 22.35 0 0 1-4 2z" /><path d="M9 12H4s.55-3.03 2-4c1.62-1.08 5 0 5 0" /><path d="M12 15v5s3.03-.55 4-2c1.08-1.62 0-5 0-5" /></svg></div>
           <h3>SaaS &amp; Product Demos</h3>
           <p>App walkthroughs and onboarding videos that make features easy to understand.</p>
+          <a class="card-link" href="software-tutorial-videos.html">Tutorial video service &rarr;</a>
         </div>
         <div class="card service-card reveal">
           <div class="service-icon" aria-hidden="true"><svg class="icon" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" ><circle cx="6" cy="6" r="3" /><path d="M8.12 8.12 12 12" /><path d="M20 4 8.12 15.88" /><circle cx="6" cy="18" r="3" /><path d="M14.8 14.8 20 20" /></svg></div>
@@ -1703,6 +1704,11 @@ if (cookieChoice === 'yes') pixelWhenReady();
           </li>
         </ul>
         <p class="work-more"><a href="https://www.youtube.com/playlist?list=PLFeML07nad0M" target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-sm">Watch the full playlist on YouTube</a></p>
+        <div class="case-links">
+          <a href="case-study-eventpro-tutorials.html" class="btn btn-outline btn-sm">Case study: EventPro tutorials</a>
+          <a href="case-study-no-time-out.html" class="btn btn-outline btn-sm">Case study: No Time Out</a>
+          <a href="case-study-rinvo-ai.html" class="btn btn-outline btn-sm">Case study: Rinvo AI</a>
+        </div>
       </div>
 
       <dialog class="work-dialog" id="workDialog" aria-label="Video player">
@@ -1755,19 +1761,19 @@ if (cookieChoice === 'yes') pixelWhenReady();
       <div class="grid dev-grid reveal">
           <article class="dev-card">
             <p class="dev-kind">Chrome extension</p>
-            <h3>Indian Visa Form Helper</h3>
+            <h3><a href="indian-visa-form-helper.html">Indian Visa Form Helper</a></h3>
             <p>Fills the official Indian visa application from saved details, with passport OCR. Live on the Chrome Web Store.</p>
             <a href="https://chromewebstore.google.com/detail/janilojppmedlpmlkheleblglanlmfpe" target="_blank" rel="noopener noreferrer" class="dev-link">Chrome Web Store &rarr;</a>
           </article>
           <article class="dev-card">
             <p class="dev-kind">Mac app</p>
-            <h3>CoreGlance</h3>
+            <h3><a href="coreglance.html">CoreGlance</a></h3>
             <p>An open-source menu bar system monitor for Apple Silicon Macs, written in Swift and SwiftUI.</p>
             <a href="https://github.com/amritadasbijoy/CoreGlance" target="_blank" rel="noopener noreferrer" class="dev-link">View on GitHub &rarr;</a>
           </article>
           <article class="dev-card">
             <p class="dev-kind">Android · Server · Web</p>
-            <h3>SMS Bridge</h3>
+            <h3><a href="sms-bridge.html">SMS Bridge</a></h3>
             <p>Read your phone's SMS on any computer, end-to-end encrypted. Like WhatsApp Web, for text messages.</p>
             <a href="https://sms.techistbd.com" target="_blank" rel="noopener noreferrer" class="dev-link">Open SMS Bridge &rarr;</a>
           </article>
@@ -2242,7 +2248,7 @@ if (cookieChoice === 'yes') pixelWhenReady();
     <div>
       <a href="#home" class="logo"><img src="assets/amrita-bd-logo.svg" alt="amrita.bd" width="163" height="36"></a>
       <p class="footer-tagline">Amrita Chandra Das — Camtasia expert and screencast video editor for online courses,
-        tutorials, software demos and training content.</p>
+        tutorials, software demos and training content. Based in Bangladesh, working worldwide.</p>
       <ul class="footer-social">
         <li><a href="https://www.linkedin.com/in/amritabijoy/" target="_blank" rel="noopener noreferrer"
                class="social-link social-linkedin" aria-label="Amrita on LinkedIn">
@@ -2279,6 +2285,28 @@ if (cookieChoice === 'yes') pixelWhenReady();
       <a href="mailto:me@amrita.bd">me@amrita.bd</a>
       <a href="privacy.html">Privacy Policy</a>
       <a href="#cookie-settings" id="cookieSettings">Cookie settings</a>
+    </div>
+  </div>
+  <div class="container footer-more">
+    <div>
+      <h3>Services</h3>
+      <a href="camtasia-video-editing.html">Camtasia Video Editing</a>
+      <a href="online-course-video-editing.html">Online Course Video Editing</a>
+      <a href="software-tutorial-videos.html">Software Tutorial Videos</a>
+    </div>
+    <div>
+      <h3>Apps &amp; Tools</h3>
+      <a href="indian-visa-form-helper.html">Indian Visa Form Helper</a>
+      <a href="coreglance.html">CoreGlance</a>
+      <a href="sms-bridge.html">SMS Bridge</a>
+      <a href="polish-writer.html">Polish Writer</a>
+      <a href="apps.html">All apps and tools</a>
+    </div>
+    <div>
+      <h3>Case studies</h3>
+      <a href="case-study-eventpro-tutorials.html">EventPro tutorial series</a>
+      <a href="case-study-no-time-out.html">No Time Out how-to videos</a>
+      <a href="case-study-rinvo-ai.html">Rinvo AI screencast</a>
     </div>
   </div>
   <div class="container footer-bottom">
@@ -2323,7 +2351,7 @@ if (cookieChoice === 'yes') pixelWhenReady();
 })();
 </script>
 
-<script src="js/script.js?v=20261201f"></script>
+<script src="js/script.js?v=20261201g"></script>
 <script>
 document.addEventListener('submit', function () {
   if (typeof fbq === 'function') fbq('track', 'Lead');
