@@ -613,7 +613,7 @@ def render(page):
 <meta property="og:url" content="{url}">
 <meta property="og:title" content="{e(page["title"])}">
 <meta property="og:description" content="{e(page["desc"])}">
-<meta property="og:image" content="{SITE}/assets/og-image.png">
+<meta property="og:image" content="{SITE}/assets/og-image.png?v={VER}">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
