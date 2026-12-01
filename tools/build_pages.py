@@ -9,7 +9,7 @@ import html
 import json
 
 SITE = "https://amrita.bd"
-VER = "20261201h"          # bump when css/style.css or js/pages.js changes
+VER = "20261201i"          # bump when css/style.css or js/pages.js changes
 TODAY = "2026-12-01"
 PERSON = {"@id": SITE + "/#person"}
 
@@ -140,7 +140,7 @@ add(
     desc="Camtasia video editing for tutorials, online courses and software demos: clean cuts, zooms, callouts, clear audio and captions. From $30/hr or a fixed quote.",
     eyebrow="Service", h1="Camtasia video editing for tutorials, courses and software demos",
     lead="Camtasia is my main tool and has been since 2017. Send me your raw screen recordings and I return a clear, well-paced video that people can follow from the first click to the last.",
-    cta=("Get a Free Quote", "index.html#order-form"), cta2=("See Samples", "index.html#portfolio"),
+    cta=("Get a free quote", "index.html#order-form"), cta2=("See samples", "index.html#portfolio"),
     service=("Camtasia video editing", "Camtasia screencast editing for software tutorials, online course lessons and training videos."),
     videos=["eventpro1", "eventpro2", "nto1", "course"],
     body=[
@@ -185,7 +185,7 @@ add(
     desc="Online course video editing for Udemy and LMS platforms: lesson structure, slide and voiceover sync, clean audio and captions, in one consistent template.",
     eyebrow="Service", h1="Online course and Udemy video editing",
     lead="A course is judged lesson after lesson. I edit each one for clean pacing and clear audio, and keep the whole course looking and sounding like one product.",
-    cta=("Get a Free Quote", "index.html#order-form"), cta2=("See Samples", "index.html#portfolio"),
+    cta=("Get a free quote", "index.html#order-form"), cta2=("See samples", "index.html#portfolio"),
     service=("Online course video editing", "Lesson-by-lesson video editing for Udemy courses, LMS modules and training programmes."),
     videos=["course", "eventpro2"],
     body=[
@@ -224,7 +224,7 @@ add(
     desc="Software tutorial and SaaS demo videos made end to end: script, screen capture, voiceover, motion graphics and edit. Onboarding and how-to videos for apps.",
     eyebrow="Service", h1="Software tutorial and SaaS demo videos, made end to end",
     lead="You have a product and no time to record it. I write the script from the real product steps, capture the screens, add the voiceover and deliver a finished how-to video.",
-    cta=("Get a Free Quote", "index.html#order-form"), cta2=("Read a Case Study", "case-study-rinvo-ai.html"),
+    cta=("Get a free quote", "index.html#order-form"), cta2=("Read a case study", "case-study-rinvo-ai.html"),
     service=("Software tutorial and SaaS demo video production", "End-to-end production of onboarding, how-to and feature demo videos for software products."),
     videos=["rinvo", "nto1", "nto2", "eventpro1"],
     body=[
@@ -306,7 +306,7 @@ add(
     eyebrow="Mac app · Free and open source", h1="CoreGlance: a lightweight system monitor for the Mac menu bar",
     lead="CoreGlance sits in your menu bar and shows how your Mac is doing. One click opens CPU, memory, GPU, temperature, network speed, disk and battery.",
     cta=("Download from GitHub", "https://github.com/amritadasbijoy/CoreGlance/releases/latest"),
-    cta2=("View the Source", "https://github.com/amritadasbijoy/CoreGlance"),
+    cta2=("View the source", "https://github.com/amritadasbijoy/CoreGlance"),
     app=("CoreGlance", "UtilitiesApplication", "macOS 14 or later", "https://github.com/amritadasbijoy/CoreGlance"),
     body=[
         f'''  <section class="section section-alt">
@@ -388,7 +388,7 @@ add(
     desc="Polish Writer brings Grammarly-style proofreading and rewriting to every Mac app using your own AI API key. Free and open source, built by Amrita Chandra Das.",
     eyebrow="Mac app · AI writing tool", h1="Polish Writer: proofreading and rewriting in every Mac app",
     lead="Select text anywhere on your Mac, press a shortcut and fix it in place. It uses your own AI API key, so there is no subscription and no account.",
-    cta=("Get It on GitHub", "https://github.com/amritadasbijoy/polish-writer"),
+    cta=("Get it on GitHub", "https://github.com/amritadasbijoy/polish-writer"),
     cta2=("All Apps &amp; Tools", "apps.html"),
     app=("Polish Writer", "ProductivityApplication", "macOS", "https://github.com/amritadasbijoy/polish-writer"),
     body=[
@@ -422,7 +422,7 @@ add(
     desc="How I edited the onboarding tutorial series for EventPro, a web app for event businesses: voiceover clean-up, rebuilt screens and motion graphics.",
     eyebrow="Case study", h1="EventPro: an onboarding tutorial series from the client's voiceover",
     lead="EventPro is a web app for bartending and event businesses. They had the voiceovers recorded and needed a tutorial series that new customers could follow on their own.",
-    cta=("Start a Similar Project", "index.html#order-form"), cta2=("Camtasia Editing Service", "camtasia-video-editing.html"),
+    cta=("Start a similar project", "index.html#order-form"), cta2=("Camtasia editing service", "camtasia-video-editing.html"),
     videos=["eventpro1", "eventpro2", "eventpro3"],
     body=[
         facts([("Client", "EventPro, a web app for bartending and event businesses."),
@@ -456,7 +456,7 @@ add(
     desc="How I produced the how-to videos for the No Time Out sports recruiting dashboard: script, screencast, AI voiceover and animated slides in one brand template.",
     eyebrow="Case study", h1="No Time Out: how-to videos for a sports recruiting app",
     lead="No Time Out is a sports recruiting dashboard. It has two kinds of users, athletes and recruiters, and each needed a video showing them how to get started.",
-    cta=("Start a Similar Project", "index.html#order-form"), cta2=("Software Tutorial Service", "software-tutorial-videos.html"),
+    cta=("Start a similar project", "index.html#order-form"), cta2=("Software tutorial service", "software-tutorial-videos.html"),
     videos=["nto1", "nto2"],
     body=[
         facts([("Client", "No Time Out, a sports recruiting dashboard."),
@@ -486,7 +486,7 @@ add(
     desc="How I made a screencast tutorial for Rinvo AI, a voice-agent platform: script, screen capture, AI voiceover and edit, built in seven updatable sections.",
     eyebrow="Case study", h1="Rinvo AI: a SaaS screencast tutorial built to be updated",
     lead="Rinvo AI is a voice-agent platform. The tutorial had to walk a new user through the whole user panel: dashboard, campaigns, agents, prompt templates, the guided wizard, knowledge base and voices.",
-    cta=("Start a Similar Project", "index.html#order-form"), cta2=("Software Tutorial Service", "software-tutorial-videos.html"),
+    cta=("Start a similar project", "index.html#order-form"), cta2=("Software tutorial service", "software-tutorial-videos.html"),
     videos=["rinvo"],
     body=[
         facts([("Client", "Rinvo AI, a voice-agent platform."),
@@ -606,7 +606,7 @@ def render(page):
 <link rel="canonical" href="{url}">
 <meta name="robots" content="index, follow, max-image-preview:large">
 <meta name="author" content="Amrita Chandra Das">
-<meta name="theme-color" content="#7c3aed">
+<meta name="theme-color" content="#1c1917">
 
 <meta property="og:type" content="{'article' if page['kind'] == 'case' else 'website'}">
 <meta property="og:site_name" content="Amrita Chandra Das">
@@ -644,7 +644,7 @@ def render(page):
       <a href="apps.html" class="nav-link">Apps &amp; Tools</a>
     </nav>
     <div class="nav-actions">
-      <a href="index.html#order-form" class="btn btn-primary btn-sm">Start a Project</a>
+      <a href="index.html#order-form" class="btn btn-primary btn-sm">Start a project</a>
     </div>
   </div>
 </header>
@@ -676,7 +676,7 @@ def render(page):
     <div class="container">
       <h2>{"Need a custom tool like this?" if page["kind"] == "app" else "Have footage or a product that needs a video?"}</h2>
       <div class="cta-actions">
-        <a href="index.html#order-form" class="btn btn-primary">Get a Free Quote</a>
+        <a href="index.html#order-form" class="btn btn-primary">Get a free quote</a>
         <a href="mailto:me@amrita.bd" class="btn btn-outline-light">Email me@amrita.bd</a>
       </div>
     </div>
