@@ -9,7 +9,7 @@ import html
 import json
 
 SITE = "https://amrita.bd"
-VER = "20261201i"          # bump when css/style.css or js/pages.js changes
+VER = "20261201j"          # bump when css/style.css or js/pages.js changes
 TODAY = "2026-12-01"
 PERSON = {"@id": SITE + "/#person"}
 
@@ -618,9 +618,9 @@ def render(page):
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 
-<link rel="icon" href="/favicon.ico?v=20261201i" sizes="48x48">
-<link rel="icon" href="/favicon.svg?v=20261201i" type="image/svg+xml">
-<link rel="apple-touch-icon" href="assets/apple-touch-icon.png?v=20261201i">
+<link rel="icon" href="/favicon.ico?v=20261201j" sizes="48x48">
+<link rel="icon" href="/favicon.svg?v=20261201j" type="image/svg+xml">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png?v=20261201j">
 <link rel="manifest" href="/site.webmanifest">
 <link rel="preload" href="assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/plus-jakarta-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
@@ -636,7 +636,7 @@ def render(page):
 
 <header class="site-header" id="header">
   <div class="container nav-inner">
-    <a href="index.html" class="logo"><img src="assets/amrita-bd-logo.svg?v=20261201i" alt="amrita.bd" width="163" height="36"></a>
+    <a href="index.html" class="logo"><img src="assets/amrita-bd-logo.svg?v=20261201j" alt="amrita.bd" width="163" height="36"></a>
     <nav class="nav-links apps-nav" aria-label="Main">
       <a href="index.html" class="nav-link">Home</a>
       <a href="index.html#services" class="nav-link">Video Editing</a>
