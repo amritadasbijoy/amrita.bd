@@ -1242,7 +1242,7 @@ html.js .reveal.in-view { opacity: 1; transform: translateY(0); }
 .section-dark .section-eyebrow { color: #a8a29e; }
 .section-dark .section-sub { color: rgba(255, 255, 255, .74); }
 
-.dev-grid { grid-template-columns: repeat(4, 1fr); }
+.dev-grid { grid-template-columns: repeat(3, 1fr); }
 .dev-card {
   display: flex; flex-direction: column;
   background: rgba(255, 255, 255, .06); border: 1px solid rgba(255, 255, 255, .13);
@@ -1490,3 +1490,15 @@ h2 { letter-spacing: -.01em; }
 .cta-banner { background: var(--ink); }
 .cta-banner .btn-primary { background: var(--accent); color: #fff; }
 .cta-banner .btn-primary:hover { background: var(--accent-hover); box-shadow: none; }
+
+/* App cards: a real screenshot on top; the private app sits below as one quiet row */
+.dev-shot {
+  display: block; margin: -24px -24px 20px; aspect-ratio: 16 / 10; overflow: hidden;
+  border-radius: 15px 15px 0 0; border-bottom: 1px solid rgba(255, 255, 255, .13); background: #0c0a09;
+}
+.dev-shot img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: top center; }
+.dev-shot-visa img { width: 229%; max-width: none; height: auto; margin: -4% 0 0 -117%; }
+.dev-shot-sms img { width: 150%; max-width: none; height: auto; }
+.dev-card-wide { grid-column: 1 / -1; flex-direction: row; align-items: baseline; gap: 8px 24px; flex-wrap: wrap; }
+.dev-card-wide .dev-kind, .dev-card-wide h3, .dev-card-wide .dev-link { margin: 0; }
+.dev-card-wide > p:not(.dev-kind) { flex: 1 1 320px; }
